@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cafe O2 ice — Errachidia</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;700;900&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:      #0d0b08;
+    --bg2:     #141108;
+    --bg3:     #1a1508;
+    --gold:    #f0c832;
+    --gold2:   #e8a820;
+    --brown:   #b87a20;
+    --brown2:  #8b5e15;
+    --cream:   #f5e8c0;
+    --card-bg: #161208;
+    --border:  rgba(240,200,50,0.15);
+    --muted:   #7a6a40;
+    --text:    #f0e8d0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Nunito', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* Subtle noise */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 999; opacity: 0.5;
+  }
+
+  /* ── Gold top border ── */
+  .top-border {
+    position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 200;
+    background: linear-gradient(90deg, transparent, var(--brown2), var(--gold), var(--gold2), var(--brown), var(--gold), var(--brown2), transparent);
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 3px; left: 0; right: 0; z-index: 100;
+    background: rgba(10,8,3,0.97);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(240,200,50,0.1);
+    padding: 0 1.5rem;
+    height: 60px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+
+  .nav-logo {
+    font-family: 'Great Vibes', cursive;
+    font-size: 2rem;
+    color: var(--gold);
+    white-space: nowrap;
+    flex-shrink: 0;
+    text-shadow: 0 0 20px rgba(240,200,50,0.3);
+  }
+
+  .nav-links {
+    display: flex; gap: 0; list-style: none;
+    overflow-x: auto; scrollbar-width: none; padding: 0 0.5rem;
+  }
+  .nav-links::-webkit-scrollbar { display: none; }
+  .nav-links a {
+    color: var(--muted); text-decoration: none;
+    font-size: 0.65rem; font-weight: 800;
+    text-transform: uppercase; letter-spacing: 0.5px;
+    padding: 0.28rem 0.5rem; border-radius: 4px;
+    transition: color 0.2s, background 0.2s; white-space: nowrap;
+  }
+  .nav-links a:hover { color: var(--gold); background: rgba(240,200,50,0.08); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column; text-align: center;
+    position: relative; overflow: hidden;
+    padding: 7rem 2rem 5rem;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 75% 60% at 50% 50%, rgba(184,122,32,0.07) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 20% 80%, rgba(240,200,50,0.04) 0%, transparent 55%),
+      radial-gradient(ellipse 30% 30% at 80% 20%, rgba(184,122,32,0.04) 0%, transparent 55%);
+  }
+
+  /* Coffee steam grid */
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(184,122,32,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(184,122,32,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    animation: gridDrift 25s linear infinite;
+  }
+  @keyframes gridDrift {
+    0%   { transform: translateY(0); }
+    100% { transform: translateY(60px); }
+  }
+
+  /* Oval frame like the logo */
+  .hero-oval {
+    position: relative; z-index: 2;
+    border: 2px solid var(--brown);
+    border-radius: 50%;
+    padding: 2rem 4rem;
+    margin-bottom: 2rem;
+    box-shadow:
+      0 0 40px rgba(184,122,32,0.15),
+      inset 0 0 40px rgba(0,0,0,0.4);
+    animation: fadeUp 0.8s ease both;
+    background: rgba(13,11,8,0.6);
+  }
+
+  .hero-name {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(3.5rem, 10vw, 7rem);
+    color: var(--gold);
+    line-height: 1.1;
+    text-shadow:
+      0 0 30px rgba(240,200,50,0.4),
+      0 2px 4px rgba(0,0,0,0.8);
+  }
+
+  .hero-tag {
+    display: inline-block;
+    background: rgba(184,122,32,0.12);
+    border: 1px solid rgba(184,122,32,0.3);
+    color: var(--gold2);
+    font-size: 0.75rem; font-weight: 800;
+    letter-spacing: 3px; text-transform: uppercase;
+    padding: 0.4rem 1.2rem; border-radius: 100px;
+    margin-bottom: 2rem;
+    animation: fadeUp 0.8s 0.1s ease both;
+    position: relative; z-index: 2;
+  }
+
+  .hero-sub {
+    font-size: clamp(0.9rem, 2vw, 1.2rem);
+    color: var(--muted); font-weight: 600; letter-spacing: 1px;
+    margin-top: 1rem;
+    animation: fadeUp 0.8s 0.4s ease both;
+    position: relative; z-index: 2;
+  }
+  .hero-sub span { color: var(--gold); }
+
+  .hero-badges {
+    display: flex; gap: 0.8rem; margin-top: 1.8rem;
+    flex-wrap: wrap; justify-content: center;
+    animation: fadeUp 0.8s 0.5s ease both;
+    position: relative; z-index: 2;
+  }
+  .hero-badge {
+    background: var(--card-bg);
+    border: 1px solid rgba(240,200,50,0.1);
+    padding: 0.5rem 1.2rem; border-radius: 8px;
+    font-weight: 800; font-size: 0.8rem; color: var(--cream);
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .dot { width: 8px; height: 8px; background: #00e676; border-radius: 50%; box-shadow: 0 0 8px #00e676; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100% { opacity:1; transform:scale(1); } 50% { opacity:0.5; transform:scale(0.8); } }
+
+  .hero-scroll {
+    position: absolute; bottom: 1.5rem; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 0.3rem;
+    color: var(--muted); font-size: 0.68rem; letter-spacing: 2px; text-transform: uppercase;
+    animation: fadeUp 1s 1s ease both;
+  }
+  .scroll-arrow {
+    width: 16px; height: 16px;
+    border-right: 2px solid var(--brown); border-bottom: 2px solid var(--brown);
+    transform: rotate(45deg); animation: bounce 1.5s infinite;
+  }
+  @keyframes bounce { 0%,100% { transform: rotate(45deg) translateY(0); } 50% { transform: rotate(45deg) translateY(5px); } }
+
+  /* ── MENU ── */
+  .menu-container {
+    max-width: 1300px; margin: 0 auto; padding: 0 1.5rem 6rem;
+  }
+
+  .menu-section {
+    margin-bottom: 5rem; scroll-margin-top: 76px;
+  }
+
+  .section-header {
+    display: flex; align-items: center; gap: 1rem; margin-bottom: 2rem;
+  }
+  .section-header::after {
+    content: ''; flex: 1; height: 1px;
+    background: linear-gradient(90deg, var(--border), transparent);
+  }
+
+  .section-badge {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    padding: 0.45rem 1.3rem 0.45rem 0.7rem;
+    border-radius: 100px;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; font-weight: 700; letter-spacing: 1px; white-space: nowrap;
+  }
+  .section-badge .emoji { font-size: 1.3rem; }
+
+  /* Category themes — warm cafe palette */
+  .badge-ptdej    { background: rgba(240,200,50,0.1);  border: 1px solid rgba(240,200,50,0.25);  color: var(--gold); }
+  .badge-entree   { background: rgba(100,180,100,0.1); border: 1px solid rgba(100,180,100,0.2);  color: #7dcc7d; }
+  .badge-tajine   { background: rgba(184,122,32,0.12); border: 1px solid rgba(184,122,32,0.28);  color: #d4952a; }
+  .badge-plats    { background: rgba(220,80,50,0.1);   border: 1px solid rgba(220,80,50,0.22);   color: #e06040; }
+  .badge-pizza    { background: rgba(255,80,80,0.1);   border: 1px solid rgba(255,80,80,0.22);   color: #ff7070; }
+  .badge-tacos    { background: rgba(255,200,50,0.1);  border: 1px solid rgba(255,200,50,0.22);  color: #ffd055; }
+  .badge-sandwich { background: rgba(100,160,255,0.1); border: 1px solid rgba(100,160,255,0.2);  color: #80b8ff; }
+  .badge-burger   { background: rgba(240,150,30,0.1);  border: 1px solid rgba(240,150,30,0.22);  color: #f0963e; }
+  .badge-jus      { background: rgba(255,120,50,0.1);  border: 1px solid rgba(255,120,50,0.2);   color: #ff8050; }
+  .badge-cocktail { background: rgba(200,80,200,0.1);  border: 1px solid rgba(200,80,200,0.2);   color: #e070e0; }
+  .badge-gaufre   { background: rgba(210,160,80,0.12); border: 1px solid rgba(210,160,80,0.25);  color: #d4a450; }
+  .badge-dessert  { background: rgba(240,180,140,0.1); border: 1px solid rgba(240,180,140,0.2);  color: #f0a880; }
+  .badge-chaud    { background: rgba(180,100,30,0.12); border: 1px solid rgba(180,100,30,0.25);  color: #c07820; }
+  .badge-frais    { background: rgba(60,180,200,0.1);  border: 1px solid rgba(60,180,200,0.2);   color: #50c0d0; }
+  .badge-shake    { background: rgba(255,150,200,0.1); border: 1px solid rgba(255,150,200,0.2);  color: #ff90c0; }
+  .badge-smoothie { background: rgba(120,200,80,0.1);  border: 1px solid rgba(120,200,80,0.2);   color: #90cc60; }
+
+  /* ── MENU GRID ── */
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 0.9rem;
+  }
+
+  .menu-card {
+    background: var(--card-bg);
+    border: 1px solid rgba(240,200,50,0.07);
+    border-radius: 12px; padding: 1rem 0.9rem;
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem;
+    transition: transform 0.22s, border-color 0.22s, box-shadow 0.22s;
+    cursor: default; position: relative; overflow: hidden;
+  }
+  .menu-card::before {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(240,200,50,0.04), transparent 60%);
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .menu-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(240,200,50,0.22);
+    box-shadow: 0 8px 28px rgba(184,122,32,0.12);
+  }
+  .menu-card:hover::before { opacity: 1; }
+
+  .item-info { display: flex; flex-direction: column; flex: 1; }
+  .item-name { font-weight: 700; font-size: 0.88rem; color: var(--cream); line-height: 1.3; }
+  .item-sub  { font-size: 0.7rem; color: var(--muted); font-weight: 600; margin-top: 0.2rem; line-height: 1.3; }
+
+  /* Price tag — golden */
+  .price-tag {
+    background: linear-gradient(135deg, var(--brown), var(--gold2));
+    color: #0d0b08; font-weight: 800; font-size: 0.85rem;
+    padding: 0.28rem 0.55rem; border-radius: 6px;
+    white-space: nowrap; flex-shrink: 0;
+    display: flex; align-items: baseline; gap: 1px;
+  }
+  .price-tag sup { font-size: 0.5rem; font-weight: 700; opacity: 0.85; vertical-align: super; }
+
+  /* Double price P/G */
+  .price-double { display: flex; flex-direction: column; gap: 3px; align-items: flex-end; flex-shrink: 0; }
+  .price-label  { font-size: 0.52rem; font-weight: 800; letter-spacing: 0.5px; opacity: 0.6; color: var(--muted); text-transform: uppercase; text-align: center; margin-bottom: 1px; }
+  .price-small  { background: linear-gradient(135deg, var(--brown2), var(--brown)); }
+  .price-big    { background: linear-gradient(135deg, var(--brown), var(--gold)); }
+
+  /* Section note */
+  .section-note {
+    margin-top: 0.8rem;
+    background: rgba(240,200,50,0.03);
+    border: 1px solid rgba(240,200,50,0.08);
+    border-radius: 8px; padding: 0.7rem 1rem;
+    font-size: 0.8rem; color: var(--muted);
+  }
+  .section-note span { color: var(--gold2); font-weight: 800; }
+
+  /* ── FLOATING CALL BUTTON ── */
+  .call-btn {
+    position: fixed; bottom: 2rem; right: 2rem; z-index: 200;
+    width: 58px; height: 58px;
+    background: linear-gradient(135deg, var(--brown), var(--gold2));
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    text-decoration: none;
+    box-shadow: 0 4px 20px rgba(184,122,32,0.45);
+    transition: transform 0.3s, box-shadow 0.3s;
+    animation: waAppear 1s 1s ease both;
+  }
+  .call-btn:hover {
+    transform: scale(1.1) translateY(-2px);
+    box-shadow: 0 8px 32px rgba(240,200,50,0.5);
+  }
+  .call-btn svg { width: 26px; height: 26px; fill: #0d0b08; }
+  .call-pulse {
+    position: absolute; inset: -4px; border-radius: 50%;
+    border: 2px solid var(--gold2); animation: waPulse 2.2s infinite;
+  }
+  @keyframes waPulse { 0% { transform:scale(1); opacity:0.6; } 100% { transform:scale(1.5); opacity:0; } }
+  @keyframes waAppear { from { transform:scale(0); opacity:0; } to { transform:scale(1); opacity:1; } }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #060503;
+    border-top: 1px solid rgba(240,200,50,0.08);
+    padding: 3rem 2rem 2rem;
+    text-align: center;
+  }
+
+  .footer-logo {
+    font-family: 'Great Vibes', cursive;
+    font-size: 4rem;
+    color: var(--gold);
+    text-shadow: 0 0 30px rgba(240,200,50,0.3);
+    margin-bottom: 0.5rem;
+    line-height: 1;
+  }
+
+  /* Oval footer decoration */
+  .footer-oval {
+    display: inline-block;
+    border: 1px solid var(--brown2);
+    border-radius: 50%;
+    padding: 0.6rem 2.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .footer-contacts {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem; margin-bottom: 1.5rem;
+  }
+  .footer-item {
+    display: flex; align-items: center; gap: 0.5rem;
+    color: var(--muted); font-size: 0.88rem; font-weight: 600;
+  }
+  .footer-item .icon { font-size: 1rem; }
+  .footer-item span { color: var(--gold2); }
+
+  .footer-divider {
+    width: 80px; height: 1px; margin: 1.2rem auto;
+    background: linear-gradient(90deg, transparent, var(--brown), var(--gold), var(--brown), transparent);
+  }
+  .footer-copy { color: #3a3020; font-size: 0.72rem; letter-spacing: 1px; }
+  .footer-merci {
+    font-family: 'Great Vibes', cursive;
+    font-size: 1.8rem; color: var(--brown2); margin-bottom: 0.5rem;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(22px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .fade-in { opacity: 0; transform: translateY(18px); transition: opacity 0.65s ease, transform 0.65s ease; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── MOBILE ── */
+  @media (max-width: 640px) {
+    .nav-logo { font-size: 1.6rem; }
+    .nav-links a { font-size: 0.6rem; padding: 0.25rem 0.42rem; }
+    .menu-grid { grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)); }
+    .hero-oval { padding: 1.5rem 2.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="top-border"></div>
+
+<!-- ── NAV ── -->
+<nav>
+  <div class="nav-logo">Cafe O2 ice</div>
+  <ul class="nav-links">
+    <li><a href="#ptdej">☀️ Petit Déj</a></li>
+    <li><a href="#entree">🥗 Entrées</a></li>
+    <li><a href="#tajine">🏺 Tajines</a></li>
+    <li><a href="#plats">🍖 Plats</a></li>
+    <li><a href="#pizza">🍕 Pizza</a></li>
+    <li><a href="#tacos">🌮 Tacos</a></li>
+    <li><a href="#sandwich">🥐 Sandwich</a></li>
+    <li><a href="#burger">🍔 Burger</a></li>
+    <li><a href="#jus">🧃 Jus</a></li>
+    <li><a href="#cocktail">🍹 Cocktails</a></li>
+    <li><a href="#gaufre">🧇 Gaufres</a></li>
+    <li><a href="#dessert">🍮 Desserts</a></li>
+    <li><a href="#chaud">☕ Boissons</a></li>
+    <li><a href="#shake">🥤 Milkshakes</a></li>
+    <li><a href="#smoothie">🍓 Smoothies</a></li>
+  </ul>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+
+  <div class="hero-tag">☕ Café · Restaurant · Errachidia</div>
+
+  <div class="hero-oval">
+    <div class="hero-name">Cafe O2 ice</div>
+  </div>
+
+  <p class="hero-sub">Café · Restaurant · Pâtisserie | <span>Errachidia, Maroc</span></p>
+
+  <div class="hero-badges">
+    <div class="hero-badge"><span class="dot"></span> Ouvert tous les jours</div>
+    <div class="hero-badge">🌄 Vue sur le Sahara</div>
+    <div class="hero-badge">🍦 Glaces & Smoothies</div>
+    <div class="hero-badge">🫖 Petit Déjeuner</div>
+  </div>
+
+  <div class="hero-scroll">
+    <span>Menu</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+<!-- ── MENU ── -->
+<div class="menu-container">
+
+  <!-- PETIT DÉJEUNER -->
+  <section class="menu-section fade-in" id="ptdej">
+    <div class="section-header">
+      <div class="section-badge badge-ptdej"><span class="emoji">☀️</span> PETIT DÉJEUNER</div>
+    </div>
+    <div class="menu-grid">
+      <div class="menu-card">
+        <div class="item-info">
+          <span class="item-name">Express</span>
+          <span class="item-sub">3 viennoiseries, boisson chaude, jus d'orange, yarout, eau minérale</span>
+        </div>
+        <span class="price-tag">25<sup>Dhs</sup></span>
+      </div>
+      <div class="menu-card">
+        <div class="item-info">
+          <span class="item-name">Américain</span>
+          <span class="item-sub">Tost fromage, olive noir, boisson chaude, jus d'orange, yarout, eau</span>
+        </div>
+        <span class="price-tag">38<sup>Dhs</sup></span>
+      </div>
+      <div class="menu-card">
+        <div class="item-info">
+          <span class="item-name">Atlas</span>
+          <span class="item-sub">3 mini marocains (Harcha, Maloui, Beghrir), fromage, beurre, confiture, amlou, boisson chaude, jus, yarout, eau</span>
+        </div>
+        <span class="price-tag">38<sup>Dhs</sup></span>
+      </div>
+      <div class="menu-card">
+        <div class="item-info">
+          <span class="item-name">Continentale</span>
+          <span class="item-sub">Pain grillé, beurre, confiture, fromage, boisson chaude, jus, yarout, eau</span>
+        </div>
+        <span class="price-tag">38<sup>Dhs</sup></span>
+      </div>
+      <div class="menu-card">
+        <div class="item-info">
+          <span class="item-name">Fassi</span>
+          <span class="item-sub">Tagine khaliaa, olive noir, olive vertes, huile d'olive, boisson chaude, jus, yarout, eau</span>
+        </div>
+        <span class="price-tag">45<sup>Dhs</sup></span>
+      </div>
+      <div class="menu-card">
+        <div class="item-info">
+          <span class="item-name">Moderne</span>
+          <span class="item-sub">Omelette, olive noir, huile d'olive, fromage, boisson chaude, jus, yarout, eau</span>
+        </div>
+        <span class="price-tag">38<sup>Dhs</sup></span>
+      </div>
+      <div class="menu-card">
+        <div class="item-info">
+          <span class="item-name">O2 ice ✨</span>
+          <span class="item-sub">3 jus fraiches, beurre, confiture, fromage, olives, amlou, boisson chaude, yarout, eau, omelette spéciale</span>
+        </div>
+        <span class="price-tag">60<sup>Dhs</sup></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ENTRÉES -->
+  <section class="menu-section fade-in" id="entree">
+    <div class="section-header">
+      <div class="section-badge badge-entree"><span class="emoji">🥗</span> NOS ENTRÉES</div>
+    </div>
+    <div class="section-note" style="margin-bottom:1rem;">🥬 <span>Froide</span></div>
+    <div class="menu-grid">
+      <div class="menu-card">
+        <div class="item-info">
+          <span class="item-name">Salade Marocaine</span>
+          <span class="item-sub">Salade vert, tomate, oignon, thon, huile d'olive</span>
+        </div>
+        <span class="price-tag">25<sup>Dhs</sup></span>
+      </div>
+      <div class="menu-card">
+        <div class="item-info">
+          <span class="item-name">Salade Niçoise</span>
+          <span class="item-sub">Salade vert, pomme de terre, tomate, œuf dur, anchois, thon, oignon, sauce mayo</span>
+        </div>
+        <span class="price-tag">30<sup>Dhs</sup></span>
+      </div>
+      <div class="menu-card">
+        <div class="item-info">
+          <span class="item-name">Salade Fruit de Mer</span>
+          <span class="item-sub">Crevettes panées, calamar, tomate, anchois, moules, concombre, radis, maïs, sauce pesto</span>
+        </div>
+        <span class="price-tag">45<sup>Dhs</sup></span>
+      </div>
+      <div class="menu-card">
+        <div class="item-info">
+          <span class="item-name">Salade O2 ice ✨</span>
+          <span class="item-sub">Tomate cerise, laitues, carotte rapée, thon, poulet, nugget, maïs, crevettes, kiwi, avocat, sauce spécial</span>
+        </div>
+        <span class="price-tag">45<sup>Dhs</sup></span>
+      </div>
+    </div>
+    <div class="section-note" style="margin-top:1.2rem;">🔥 <span>Chaude</span></div>
+    <div class="menu-grid" style="margin-top:0.8rem;">
+      <div class="menu-card"><span class="item-name">Crevette Pilpil</span><span class="price-tag">50<sup>Dhs</sup></span></div>
+      <div class="menu-card"><span class="item-name">Nugget + Frite</span><span class="price-tag">35<sup>Dhs</sup></span></div>
+      <div class="menu-card"><span class="item-name">Soupe Poisson</span><span class="price-tag">35<sup>Dhs</sup></span></div>
+    </div>
+  </section>
+
+  <!-- TAJINES & COUSCOUS -->
+  <section class="menu-section fade-in" id="tajine">
+    <div class="section-header">
+      <div class="section-badge badge-tajine"><span class="emoji">🏺</span> TAJINES & COUSCOUS</div>
+    </div>
+    <div class="menu-grid">
+      <div class="menu-card">
+        <div class="item-info">
+          <span class="item-name">Tajine de Begri</span>
+          <span class="item-sub">Aux légumes</span>
+        </div>
+        <div class="price-double">
+          <div class="price-label">500g / 1kg</div>
+          <div style="display:flex;gap:4px;">
+            <span class="price-tag price-small">90<sup>Dhs</sup></span>
+            <span class="price-tag price-big">170<sup>Dhs</sup></span>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card">
+        <div class="item-info">
+          <span class="item-name">Tajine de Ghenmi</span>
+          <span class="item-sub">Aux légumes</span>
+        </div>
+        <div class="price-double">
+          <div class="price-label">500g / 1kg</div>
+          <div style="display:flex;gap:4px;">
+            <span class="price-tag price-small">90<sup>Dhs</sup></span>
+            <span class="price-tag price-big">170<sup>Dhs</sup></span>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card">
+        <div class="item-info">
+          <span class="item-name">Tajine de Poulet</span>
+          <span class="item-sub">Aux raisins et oignons</span>
+        </div>
+        <div class="price-double">
+          <div class="price-label">500g / 1kg</div>
+          <div style="display:flex;gap:4px;">
+            <span class="price-tag price-small">70<sup>Dhs</sup></span>
+            <span class="price-tag price-big">140<sup>Dhs</sup></span>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card"><span class="item-name">Poulet Daghmira</span><span class="price-tag">50<sup>Dhs</sup></span></div>
+      <div class="menu-card">
+        <div class="item-info"><span class="item-name">Tajine Viande Hachée</span><span class="item-sub">À la sauce tomate</span></div>
+        <span class="price-tag">50<sup>Dhs</sup></span>
+      </div>
+      <div class="menu-card"><span class="item-name">Tajine Kefta Œufs</span><span class="price-tag">55<sup>Dhs</sup></span></div>
+      <div class="menu-card"><span class="item-name">Tajine Kebda Charmoula</span><span class="price-tag">50<sup>Dhs</sup></span></div>
+      <div class="menu-card"><span class="item-name">Couscous de Viande</span><span class="price-tag">45<sup>Dhs</sup></span></div>
+      <div class="menu-card"><span class="item-name">Couscous de Poulet</span><span class="price-tag">45<sup>Dhs</sup></span></div>
+    </div>
+  </section>
+
+  <!-- NOS PLATS -->
+  <section class="menu-section fade-in" id="plats">
+    <div class="section-header">
+      <div class="section-badge badge-plats"><span class="emoji">🍖</span> NOS PLATS</div>
+    </div>
+    <div class="menu-grid">
+      <div class="menu-card">
+        <div class="item-info"><span class="item-name">Émincé de Poulet</span><span class="item-sub">Aux champignons</span></div>
+        <span class="price-tag">65<sup>Dhs</sup></span>
+      </div>
+      <div class="menu-card">
+        <div class="item-info"><span class="item-name">Émincé de Bœuf</span><span class="item-sub">Aux champignons</span></div>
+        <span class="price-tag">80<sup>Dhs</sup></span>
+      </div>
+      <div class="menu-card">
+        <div class="item-info"><span class="item-name">Filet de Poulet Grillé</span><span class="item-sub">Aux champignons</span></div>
+        <span class="price-tag">80<sup>Dhs</sup></span>
+      </div>
+      <div class="menu-card">
+        <div class="item-info"><span class="item-name">Filet de Bœuf</span><span class="item-sub">Aux champignons</span></div>
+        <span class="price-tag">85<sup>Dhs</sup></span>
+      </div>
+      <div class="menu-card"><span class="item-name">Brochette Dinde</span><span class="price-tag">50<sup>Dhs</sup></span></div>
+      <div class="menu-card"><span class="item-name">Kintaki</span><span class="price-tag">100<sup>Dhs</sup></span></div>
+      <div class="menu-card"><span class="item-name">Plat Viande Hachée</span><span class="price-tag">60<sup>Dhs</sup></span></div>
+      <div class="menu-card"><span class="item-name">Plat Mixte Grillé</span><span class="price-tag">60<sup>Dhs</sup></span></div>
+      <div class="menu-card"><span class="item-name">Pavé de Saumon</span><span class="price-tag">150<sup>Dhs</sup></span></div>
+      <div class="menu-card"><span class="item-name">Sole Farcie</span><span class="price-tag">140<sup>Dhs</sup></span></div>
+      <div class="menu-card"><span class="item-name">Sole Grillée</span><span class="price-tag">125<sup>Dhs</sup></span></div>
+    </div>
+  </section>
+
+  <!-- PIZZA -->
+  <section class="menu-section fade-in" id="pizza">
+    <div class="section-header">
+      <div class="section-badge badge-pizza"><span class="emoji">🍕</span> NOS PIZZA</div>
+    </div>
+    <div class="menu-grid">
+      <div class="menu-card">
+        <div class="item-info"><span class="item-name">Pizza Margarita</span><span class="item-sub">Doubles fromages, sauce tomate</span></div>
+        <div class="price-double">
+          <div class="price-label">Petit / Grand</div>
+          <div style="display:flex;gap:4px;"><span class="price-tag price-small">35<sup>Dhs</sup></span><span class="price-tag price-big">45<sup>Dhs</sup></span></div>
+        </div>
+      </div>
+      <div class="menu-card">
+        <div class="item-info"><span class="item-name">Pizza Au Thon</span><span class="item-sub">Thon, tomate, mozzarelle, olive noire, origan</span></div>
+        <div class="price-double">
+          <div class="price-label">Petit / Grand</div>
+          <div style="display:flex;gap:4px;"><span class="price-tag price-small">35<sup>Dhs</sup></span><span class="price-tag price-big">45<sup>Dhs</sup></span></div>
+        </div>
+      </div>
+      <div class="menu-card">
+        <div class="item-info"><span class="item-name">Pizza Quatre Fromages</span><span class="item-sub">Sauce tomate, 4 fromages, origan</span></div>
+        <div class="price-double">
+          <div class="price-label">Petit / Grand</div>
+          <div style="display:flex;gap:4px;"><span class="price-tag price-small">40<sup>Dhs</sup></span><span class="price-tag price-big">50<sup>Dhs</sup></span></div>
+        </div>
+      </div>
+      <div class="menu-card">
+        <div class="item-info"><span class="item-name">Pizza Dinde</span><span class="item-sub">Dinde, sauce tomate, mozzarella, olive noir</span></div>
+        <div class="price-double">
+          <div class="price-label">Petit / Grand</div>
+          <div style="display:flex;gap:4px;"><span class="price-tag price-small">40<sup>Dhs</sup></span><span class="price-tag price-big">50<sup>Dhs</sup></span></div>
+        </div>
+      </div>
+      <div class="menu-card">
+        <div class="item-info"><span class="item-name">Pizza Viande Hachée</span><span class="item-sub">Viande haché, sauce tomate, olive noir</span></div>
+        <div class="price-double">
+          <div class="price-label">Petit / Grand</div>
+          <div style="display:flex;gap:4px;"><span class="price-tag price-small">40<sup>Dhs</sup></span><span class="price-tag price-big">50<sup>Dhs</sup></span></div>
+        </div>
+      </div>
+      <div class="menu-card">
+        <div class="item-info"><span class="item-name">Pizza Fruits de Mer</span></div>
+        <div class="price-double">
+          <div class="price-label">Petit / Grand</div>
+          <div style="display:flex;gap:4px;"><span class="price-tag price-small">45<sup>Dhs</sup></span><span class="price-tag price-big">65<sup>Dhs</sup></span></div>
+        </div>
+      </div>
+      <div class="menu-card">
+        <div class="item-info"><span class="item-name">Pizza Végétarienne</span><span class="item-sub">Poivron, tomate, oignons, olive noir, aubergine, mozzarella</span></div>
+        <div class="price-double">
+          <div class="price-label">Petit / Grand</div>
+          <div style="display:flex;gap:4px;"><span class="price-tag price-small">40<sup>Dhs</sup></span><span class="price-tag price-big">50<sup>Dhs</sup></span></div>
+        </div>
+      </div>
+      <div class="menu-card">
+        <div class="item-info"><span class="item-name">Pizza Mixte</span><span class="item-sub">Sauce tomate, mozzarelle, dinde, viande hachée</span></div>
+        <div class="price-double">
+          <div class="price-label">Petit / Grand</div>
+          <div style="display:flex;gap:4px;"><span class="price-tag price-small">45<sup>Dhs</sup></span><span class="price-tag price-big">65<sup>Dhs</sup></span></div>
+        </div>
+      </div>
+      <div class="menu-card">
+        <div class="item-info"><span class="item-name">Pizza Quatre Saisons</span></div>
+        <div class="price-double">
+          <div class="price-label">Petit / Grand</div>
+          <div style="display:flex;gap:4px;"><span class="price-tag price-small">45<sup>Dhs</sup></span><span class="price-tag price-big">65<sup>Dhs</sup></span></div>
+        </div>
+      </div>
+      <div class="menu-card">
+        <div class="item-info"><span class="item-name">Pizza Pepperoni</span></div>
+        <div class="price-double">
+          <div class="price-label">Petit / Grand</div>
+          <div style="display:flex;gap:4px;"><span class="price-tag price-small">40<sup>Dhs</sup></span><span class="price-tag price-big">55<sup>Dhs</sup></span></div>
+        </div>
+      </div>
+      <div class="menu-card">
+        <div class="item-info"><span class="item-name">Pizza O2 ice ✨</span><span class="item-sub">Mozzarella, sauce tomate, jambon de dinde, viande hachée, dinde, fruit de mer, champignons, olive noire</span></div>
+        <div class="price-double">
+          <div class="price-label">Petit / Grand</div>
+          <div style="display:flex;gap:4px;"><span class="price-tag price-small">60<sup>Dhs</sup></span><span class="price-tag price-big">75<sup>Dhs</sup></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TACOS & PASTICCIO -->
+  <section class="menu-section fade-in" id="tacos">
+    <div class="section-header">
+      <div class="section-badge badge-tacos"><span class="emoji">🌮</span> TACOS & PASTICCIO</div>
+    </div>
+    <div class="section-note" style="margin-bottom:0.8rem;">🌮 <span>Tacos</span></div>
+    <div class="menu-grid">
+      <div class="menu-card"><span class="item-name">Tacos Viande Hachée</span><span class="price-tag">40<sup>Dhs</sup></span></div>
+      <div class="menu-card"><span class="item-name">Tacos Dinde</span><span class="price-tag">35<sup>Dhs</sup></span></div>
+      <div class="menu-card"><span class="item-name">Tacos Sausice</span><span class="price-tag">35<sup>Dhs</sup></span></div>
+      <div class="menu-card"><span class="item-name">Tacos Mixte</span><span class="price-tag">45<sup>Dhs</sup></span></div>
+      <div class="menu-card"><span class="item-name">Tacos O2 ice ✨</span><span class="price-tag">60<sup>Dhs</sup></span></div>
+      <div class="menu-card"><span class="item-name">Tacos Cordon Bleu</span><span class="price-tag">43<sup>Dhs</sup></span></div>
+    </div>
+    <div class="section-note" style="margin: 1.2rem 0 0.8rem;">🫓 <span>Pasticcio</span></div>
+    <div class="menu-grid">
+      <div class="menu-card"><span class="item-name">Pasticcio Dinde</span><span class="price-tag">40<sup>Dhs</sup></span></div>
+      <div class="menu-card"><span class="item-name">Pasticcio Dinde Fumé</span><span class="price-tag">35<sup>Dhs</sup></span></div>
+      <div class="menu-card"><span class="item-name">Pasticcio Viande Hachée</span><span class="price-tag">45<sup>Dhs</sup></span></div>
+      <div class="menu-card"><span class="item-name">Pasticcio Mixte</span><span class="price-tag">45<sup>Dhs</sup></span></div>
+      <div class="menu-card"><span class="item-name">Pasticcio Fruit de Mer</span><span class="price-tag">50<sup>Dhs</sup></span></div>
+    </div>
+  </section>
+
+  <!-- SANDWICH & PANINIS -->
+  <section class="menu-section fade-in" id="sandwich">
+    <div class="section-header">
+      <div class="section-badge badge-sandwich"><span class="emoji">🥐</span> SANDWICHS & PANINIS</div>
+    </div>
+    <div class="section-note" style="margin-bottom:0.8rem;">🥖 <span>Sandwichs</span></div>
+    <div class="menu-grid">
+      <div class="menu-card">
+        <div class="item-info"><span class="item-name">Sandwiche V.H</span><span class="item-sub">Salade vert, tomate, V.H, fromage</span></div>
+        <span class="price-tag">33<sup>Dhs</sup></span>
+      </div>
+      <div class="menu-card">
+        <div class="item-info"><span class="item-name">Sandwiche Dinde</span><span class="item-sub">Salade vert, tomate, dinde, fromage</span></div>
+        <span class="price-tag">30<sup>Dhs</sup></span>
+      </div>
+      <div class="menu-card">
+        <div class="item-info"><span class="item-name">Sandwiche Sausice</span><span class="item-sub">Salade vert, tomate, saucice, fromage</span></div>
+        <span class="price-tag">30<sup>Dhs</sup></span>
+      </div>
+      <div class="menu-card">
+        <div class="item-info"><span class="item-name">Sandwiche Mixte</span><span class="item-sub">Salade vert, tomate, V.H, fromage</span></div>
+        <span class="price-tag">35<sup>Dhs</sup></span>
+      </div>
+      <div class="menu-card">
+        <div class="item-info"><span class="item-name">Sandwiche Alonto</span><span class="item-sub">Salade vert, tomate, thon, fromage</span></div>
+        <span class="price-tag">25<sup>Dhs</sup></span>
+      </div>
+    </div>
+    <div class="section-note" style="margin: 1.2rem 0 0.8rem;">🥪 <span>Paninis</span></div>
+    <div class="menu-grid">
+      <div class="menu-card">
+        <div class="item-info"><span class="item-name">Panini V.H</span><span class="item-sub">V.H, fromage</span></div>
+        <span class="price-tag">30<sup>Dhs</sup></span>
+      </div>
+      <div class="menu-card">
+        <div class="item-info"><span class="item-name">Panini Dinde</span><span class="item-sub">Dinde, fromage</span></div>
+        <span class="price-tag">25<sup>Dhs</sup></span>
+      </div>
+      <div class="menu-card">
+        <div class="item-info"><span class="item-name">Panini Thon</span><span class="item-sub">Thon, fromage</span></div>
+        <span class="price-tag">20<sup>Dhs</sup></span>
+      </div>
+      <div class="menu-card">
+        <div class="item-info"><span class="item-name">Panini Mixte</span><span class="item-sub">Poulet, V.H, fromage</span></div>
+        <span class="price-tag">35<sup>Dhs</sup></span>
+      </div>
+      <div class="menu-card">
+        <div class="item-info"><span class="item-name">Panini Fruit de Mer</span><span class="item-sub">Crevette, calamar, fromage</span></div>
+        <span class="price-tag">38<sup>Dhs</sup></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- BURGER & PATES -->
+  <section class="menu-section fade-in" id="burger">
+    <div class="section-header">
+      <div class="section-badge badge-burger"><span class="emoji">🍔</span> BURGER & PÂTES</div>
+    </div>
+    <div class="section-note" style="margin-bottom:0.8rem;">🍔 <span>Burgers</span></div>
+    <div class="menu-grid">
+      <div class="menu-card">
+        <div class="item-info"><span class="item-name">Simple Burger</span><span class="item-sub">Salade, tomate, V.H</span></div>
+        <span class="price-tag">40<sup>Dhs</sup></span>
+      </div>
+      <div class="menu-card">
+        <div class="item-info"><span class="item-name">Chicken Burger</span><span class="item-sub">Salade, tomate, dinde, fromage</span></div>
+        <span class="price-tag">40<sup>Dhs</sup></span>
+      </div>
+      <div class="menu-card">
+        <div class="item-info"><span class="item-name">Eggs Burger</span><span class="item-sub">Salade, tomate, œuf, V.H</span></div>
+        <span class="price-tag">45<sup>Dhs</sup></span>
+      </div>
+      <div class="menu-card">
+        <div class="item-info"><span class="item-name">Cheese Burger</span><span class="item-sub">Salade, tomate, V.H, fromage</span></div>
+        <span class="price-tag">45<sup>Dhs</sup></span>
+      </div>
+      <div class="menu-card">
+        <div class="item-info"><span class="item-name">Big Burger</span><span class="item-sub">Salade, tomate, double tchise, double fromage</span></div>
+        <span class="price-tag">50<sup>Dhs</sup></span>
+      </div>
+    </div>
+    <div class="section-note" style="margin: 1.2rem 0 0.8rem;">🍝 <span>Pâtes</span></div>
+    <div class="menu-grid">
+      <div class="menu-card"><span class="item-name">Tagliatelle Bolognaise</span><span class="price-tag">40<sup>Dhs</sup></span></div>
+      <div class="menu-card"><span class="item-name">Tagliatelle Sauce Fromage</span><span class="price-tag">45<sup>Dhs</sup></span></div>
+      <div class="menu-card"><span class="item-name">Tagliatelle Fruit de Mer</span><span class="price-tag">60<sup>Dhs</sup></span></div>
+      <div class="menu-card"><span class="item-name">Spaghetti Bolognaise</span><span class="price-tag">35<sup>Dhs</sup></span></div>
+      <div class="menu-card"><span class="item-name">Spaghetti Sauce Fromage</span><span class="price-tag">35<sup>Dhs</sup></span></div>
+      <div class="menu-card"><span class="item-name">Spaghetti Au Thon</span><span class="price-tag">35<sup>Dhs</sup></span></div>
+      <div class="menu-card"><span class="item-name">Spaghetti Fruit de Mer</span><span class="price-tag">55<sup>Dhs</sup></span></div>
+    </div>
+  </section>
+
+  <!-- JUS -->
+  <section class="menu-section fade-in" id="jus">
+    <div class="section-header">
+      <div class="section-badge badge-jus"><span class="emoji">🧃</span> JUS FRAIS</div>
+    </div>
+    <div class="menu-grid">
+      <div class="menu-card"><span class="item-name">Jus d'Orange</span><span class="price-tag">20<sup>Dhs</sup></span></div>
+      <div class="menu-card"><span class="item-name">Jus de Citron</span><span class="price-tag">20<sup>Dhs</sup></span></div>
+      <div class="menu-card"><span class="item-name">Jus d'Avocat</span><span class="price-tag">23<sup>Dhs</sup></span></div>
+      <div class="menu-card"><span class="item-name">Jus d'Avocat Fruit sec</span><span class="price-tag">25<sup>Dhs</sup></span></div>
+      <div class="menu-card"><span class="item-name">Jus de Fraise (Lait/Orange)</span><span class="price-tag">23<sup>Dhs</sup></span></div>
+      <div class="menu-card"><span class="item-name">Jus de Banane (Lait/Orange)</span><span class="price-tag">20<sup>Dhs</sup></span></div>
+      <div class="menu-card"><span class="item-name">Jus de Pomme (Lait/Orange)</span><span class="price-tag">15<sup>Dhs</sup></span></div>
+      <div class="menu-card"><span class="item-name">Jus de Mangue (Orange)</span><span class="price-tag">23<sup>Dhs</sup></span></div>
+      <div class="menu-card"><span class="item-name">Jus d'Ananas (Orange)</span><span class="price-tag">23<sup>Dhs</sup></span></div>
+      <div class="menu-card"><span class="item-name">Panaché Au Lait</span><span class="price-tag">23<sup>Dhs</sup></span></div>
+      <div class="menu-card"><span class="item-name">Panaché Au L'orange</span><span class="price-tag">25<sup>Dhs</sup></span></div>
+      <div class="menu-card"><span class="item-name">Panaché O2 ice — avec Glace ✨</span><span class="price-tag">35<sup>Dhs</sup></span></div>
+    </div>
+  </section>
+
+  <!-- COCKTAILS -->
+  <section class="menu-section fade-in" id="cocktail">
+    <div class="section-header">
+      <div class="section-badge badge-cocktail"><span class="emoji">🍹</span> COCKTAILS</div>
+    </div>
+    <div class="menu-grid">
+      <div class="menu-card">
+        <div class="item-info"><span class="item-name">Top Énergie</span><span class="item-sub">Gingembre, jus de citron, ananas</span></div>
+        <span class="price-tag">30<sup>Dhs</sup></span>
+      </div>
+      <div class="menu-card">
+        <div class="item-info"><span class="item-name">Green Detox</span><span class="item-sub">Citron, concombre, menthe</span></div>
+        <span class="price-tag">25<sup>Dhs</sup></span>
+      </div>
+      <div class="menu-card">
+        <div class="item-info"><span class="item-name">Mojito Virgin</span><span class="item-sub">Citron, feuille de menthe, soda</span></div>
+        <span class="price-tag">25<sup>Dhs</sup></span>
+      </div>
+      <div class="menu-card">
+        <div class="item-info"><span class="item-name">Top Vitamine</span><span class="item-sub">Orange, pomme, citron, carotte</span></div>
+        <span class="price-tag">35<sup>Dhs</sup></span>
+      </div>
+      <div class="menu-card">
+        <div class="item-info"><span class="item-name">Énergie</span><span class="item-sub">Citron, gingembre, kiwi</span></div>
+        <span class="price-tag">40<sup>Dhs</sup></span>
+      </div>
+      <div class="menu-card"><span class="item-name">Mojito Blue</span><span class="price-tag">30<sup>Dhs</sup></span></div>
+      <div class="menu-card"><span class="item-name">Mojito Fraise</span><span class="price-tag">30<sup>Dhs</sup></span></div>
+      <div class="menu-card"><span class="item-name">Mojito Red Bulle</span><span class="price-tag">40<sup>Dhs</sup></span></div>
+    </div>
+  </section>
+
+  <!-- GAUFRES & CRÊPES -->
+  <section class="menu-section fade-in" id="gaufre">
+    <div class="section-header">
+      <div class="section-badge badge-gaufre"><span class="emoji">🧇</span> GAUFRES, CRÊPES & PAIN GOURMET</div>
+    </div>
+    <div class="section-note" style="margin-bottom:0.8rem;">🥞 <span>Crêpes</span></div>
+    <div class="menu-grid">
+      <div class="menu-card"><span class="item-name">Crêpe Amlou</span><span class="price-tag">17<sup>Dhs</sup></span></div>
+      <div class="menu-card"><span class="item-name">Crêpe Nutella</span><span class="price-tag">13<sup>Dhs</sup></span></div>
+      <div class="menu-card"><span class="item-name">Crêpe Banane Nutella</span><span class="price-tag">28<sup>Dhs</sup></span></div>
+      <div class="menu-card"><span class="item-name">Crêpe O2 ice ✨</span><span class="price-tag">35<sup>Dhs</sup></span></div>
+    </div>
+    <div class="section-note" style="margin: 1.2rem 0 0.8rem;">🧇 <span>Gaufres (Spiding)</span></div>
+    <div class="menu-grid">
+      <div class="menu-card"><span class="item-name">Nature ou Sucre</span><span class="price-tag">18<sup>Dhs</sup></span></div>
+      <div class="menu-card"><span class="item-name">Sauce au Choix</span><span class="price-tag">22<sup>Dhs</sup></span></div>
+      <div class="menu-card"><span class="item-name">Nutella Banane</span><span class="price-tag">30<sup>Dhs</sup></span></div>
+      <div class="menu-card">
+        <div class="item-info"><span class="item-name">De Maison</span><span class="item-sub">Nutella, sucre canel, boule de glace vanille</span></div>
+        <span class="price-tag">30<sup>Dhs</sup></span>
+      </div>
+      <div class="menu-card">
+        <div class="item-info"><span class="item-name">Topical</span><span class="item-sub">Fruits de saison, sauce Suzette</span></div>
+        <span class="price-tag">40<sup>Dhs</sup></span>
+      </div>
+    </div>
+    <div class="section-note" style="margin: 1.2rem 0 0.8rem;">🥐 <span>Pain Gourmet & Viennoiseries</span></div>
+    <div class="menu-grid">
+      <div class="menu-card"><span class="item-name">Pain au Chocolat</span><span class="price-tag">5<sup>Dhs</sup></span></div>
+      <div class="menu-card"><span class="item-name">Schneck</span><span class="price-tag">5<sup>Dhs</sup></span></div>
+      <div class="menu-card"><span class="item-name">Mille-Feuille Vanille</span><span class="price-tag">10<sup>Dhs</sup></span></div>
+      <div class="menu-card"><span class="item-name">Pâtisserie</span><span class="price-tag">15<sup>Dhs</sup></span></div>
+    </div>
+  </section>
+
+  <!-- DESSERTS -->
+  <section class="menu-section fade-in" id="dessert">
+    <div class="section-header">
+      <div class="section-badge badge-dessert"><span class="emoji">🍮</span> DESSERTS</div>
+    </div>
+    <div class="menu-grid">
+      <div class="menu-card"><span class="item-name">Crème Caramel</span><span class="price-tag">15<sup>Dhs</sup></span></div>
+      <div class="menu-card"><span class="item-name">Tramisu</span><span class="price-tag">25<sup>Dhs</sup></span></div>
+      <div class="menu-card"><span class="item-name">Salade Fruit</span><span class="price-tag">35<sup>Dhs</sup></span></div>
+      <div class="menu-card"><span class="item-name">Désert O2 ice ✨</span><span class="price-tag">40<sup>Dhs</sup></span></div>
+    </div>
+  </section>
+
+  <!-- BOISSONS CHAUDES & FRAICHES -->
+  <section class="menu-section fade-in" id="chaud">
+    <div class="section-header">
+      <div class="section-badge badge-chaud"><span class="emoji">☕</span> BOISSONS</div>
+    </div>
+    <div class="section-note" style="margin-bottom:0.8rem;">☕ <span>Boissons Chaudes</span></div>
+    <div class="menu-grid">
+      <div class="menu-card"><span class="item-name">Café Noir</span><span class="price-tag">10<sup>Dhs</sup></span></div>
+      <div class="menu-card"><span class="item-name">Café Crème</span><span class="price-tag">10<sup>Dhs</sup></span></div>
+      <div class="menu-card"><span class="item-name">Cappuccino</span><span class="price-tag">23<sup>Dhs</sup></span></div>
+      <div class="menu-card"><span class="item-name">Lait Chaud</span><span class="price-tag">10<sup>Dhs</sup></span></div>
+      <div class="menu-card"><span class="item-name">Chocolat Chaud</span><span class="price-tag">10<sup>Dhs</sup></span></div>
+      <div class="menu-card"><span class="item-name">Chocolat Fondu</span><span class="price-tag">15<sup>Dhs</sup></span></div>
+      <div class="menu-card"><span class="item-name">Thé Marocain</span><span class="price-tag">10<sup>Dhs</sup></span></div>
+      <div class="menu-card"><span class="item-name">Verveine Louiza</span><span class="price-tag">10<sup>Dhs</sup></span></div>
+      <div class="menu-card"><span class="item-name">Café Séparé</span><span class="price-tag">15<sup>Dhs</sup></span></div>
+      <div class="menu-card"><span class="item-name">Chocolat O2 ice ✨</span><span class="price-tag">20<sup>Dhs</sup></span></div>
+    </div>
+    <div class="section-note" style="margin: 1.2rem 0 0.8rem;">🧊 <span>Boissons Fraîches</span></div>
+    <div class="menu-grid">
+      <div class="menu-card"><span class="item-name">Eau Minérale 33cl</span><span class="price-tag">3<sup>Dhs</sup></span></div>
+      <div class="menu-card"><span class="item-name">Eau Minérale 50cl</span><span class="price-tag">5<sup>Dhs</sup></span></div>
+      <div class="menu-card"><span class="item-name">Eau Minérale 75cl Verre</span><span class="price-tag">15<sup>Dhs</sup></span></div>
+      <div class="menu-card"><span class="item-name">Eau Minérale 1,5L</span><span class="price-tag">10<sup>Dhs</sup></span></div>
+      <div class="menu-card"><span class="item-name">SoDa</span><span class="price-tag">12<sup>Dhs</sup></span></div>
+      <div class="menu-card"><span class="item-name">Oulmes</span><span class="price-tag">10<sup>Dhs</sup></span></div>
+      <div class="menu-card"><span class="item-name">Orangina</span><span class="price-tag">12<sup>Dhs</sup></span></div>
+      <div class="menu-card"><span class="item-name">Red-Bull</span><span class="price-tag">25<sup>Dhs</sup></span></div>
+    </div>
+  </section>
+
+  <!-- MILKSHAKES & GLACES -->
+  <section class="menu-section fade-in" id="shake">
+    <div class="section-header">
+      <div class="section-badge badge-shake"><span class="emoji">🥤</span> MILKSHAKES & GLACES</div>
+    </div>
+    <div class="section-note" style="margin-bottom:0.8rem;">🥤 <span>Milkshakes</span></div>
+    <div class="menu-grid">
+      <div class="menu-card"><span class="item-name">Vanille</span><span class="price-tag">28<sup>Dhs</sup></span></div>
+      <div class="menu-card"><span class="item-name">Fraise</span><span class="price-tag">28<sup>Dhs</sup></span></div>
+      <div class="menu-card"><span class="item-name">Orio</span><span class="price-tag">30<sup>Dhs</sup></span></div>
+      <div class="menu-card"><span class="item-name">Chocolat</span><span class="price-tag">30<sup>Dhs</sup></span></div>
+      <div class="menu-card"><span class="item-name">Caramel</span><span class="price-tag">30<sup>Dhs</sup></span></div>
+      <div class="menu-card"><span class="item-name">Nutella</span><span class="price-tag">33<sup>Dhs</sup></span></div>
+      <div class="menu-card"><span class="item-name">Oreo</span><span class="price-tag">33<sup>Dhs</sup></span></div>
+      <div class="menu-card"><span class="item-name">Kitkat</span><span class="price-tag">33<sup>Dhs</sup></span></div>
+    </div>
+    <div class="section-note" style="margin: 1.2rem 0 0.8rem;">🍦 <span>Glaces</span></div>
+    <div class="menu-grid">
+      <div class="menu-card"><span class="item-name">Coupe 1 Boule</span><span class="price-tag">12<sup>Dhs</sup></span></div>
+      <div class="menu-card"><span class="item-name">Coupe 2 Boules</span><span class="price-tag">20<sup>Dhs</sup></span></div>
+      <div class="menu-card">
+        <div class="item-info"><span class="item-name">Coupe aux Choix</span><span class="item-sub">3 boules aux choix</span></div>
+        <span class="price-tag">30<sup>Dhs</sup></span>
+      </div>
+      <div class="menu-card">
+        <div class="item-info"><span class="item-name">Dame Blanche</span><span class="item-sub">2 boules vanille et crème chantilly</span></div>
+        <span class="price-tag">25<sup>Dhs</sup></span>
+      </div>
+      <div class="menu-card">
+        <div class="item-info"><span class="item-name">Coupe Atlas ✨</span><span class="item-sub">Trio: glace vanille, pistache, fraise et crème chantilly</span></div>
+        <span class="price-tag">35<sup>Dhs</sup></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SMOOTHIES -->
+  <section class="menu-section fade-in" id="smoothie">
+    <div class="section-header">
+      <div class="section-badge badge-smoothie"><span class="emoji">🍓</span> NOS SMOOTHIES</div>
+    </div>
+    <div class="menu-grid">
+      <div class="menu-card">
+        <div class="item-info"><span class="item-name">Paradies</span><span class="item-sub">Amande + avocat + eau de fleur, frappé au lait</span></div>
+        <span class="price-tag">35<sup>Dhs</sup></span>
+      </div>
+      <div class="menu-card">
+        <div class="item-info"><span class="item-name">Banane Go</span><span class="item-sub">Banane + jus d'orange + boule fraise frappé</span></div>
+        <span class="price-tag">40<sup>Dhs</sup></span>
+      </div>
+      <div class="menu-card">
+        <div class="item-info"><span class="item-name">Dream</span><span class="item-sub">Banane + pêche + jus de citron + boule pistache frappé</span></div>
+        <span class="price-tag">43<sup>Dhs</sup></span>
+      </div>
+      <div class="menu-card">
+        <div class="item-info"><span class="item-name">Royal Smoothies ✨</span><span class="item-sub">Banane + mangue + orange + fraise, glace mangue frappé à l'orange, chantilly</span></div>
+        <span class="price-tag">45<sup>Dhs</sup></span>
+      </div>
+      <div class="menu-card">
+        <div class="item-info"><span class="item-name">Berry Best</span><span class="item-sub">Fraise + banane + glace fraise, frappé orange + chantilly</span></div>
+        <span class="price-tag">35<sup>Dhs</sup></span>
+      </div>
+      <div class="menu-card">
+        <div class="item-info"><span class="item-name">Kiwi King</span><span class="item-sub">Kiwi + banane + mangue + yaghourt, frappé orange + chantilly</span></div>
+        <span class="price-tag">40<sup>Dhs</sup></span>
+      </div>
+      <div class="menu-card">
+        <div class="item-info"><span class="item-name">Forest Fruits</span><span class="item-sub">Framboise + fraise + kiwi + glace fraise, frappé orange + chantilly</span></div>
+        <span class="price-tag">43<sup>Dhs</sup></span>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-oval">
+    <div class="footer-logo">Cafe O2 ice</div>
+  </div>
+  <div class="footer-merci">Merci Pour Votre Visite</div>
+  <div class="footer-contacts">
+    <div class="footer-item">
+      <span class="icon">📍</span>
+      <span>Errachidia, Maroc</span>
+    </div>
+    <div class="footer-item">
+      <span class="icon">🌄</span>
+      <span>Proche de Merzouga & Gorges de Todgha</span>
+    </div>
+    <div class="footer-item">
+      <span class="icon">🌟</span>
+      <span>Cuisine Marocaine & Internationale</span>
+    </div>
+  </div>
+  <div class="footer-divider"></div>
+  <p class="footer-copy">© 2025 CAFE O2 ICE — Errachidia, Maroc</p>
+</footer>
+
+<!-- ── CALL BUTTON (decorative scroll-to-top) ── -->
+<a class="call-btn" href="#" title="Retour en haut">
+  <div class="call-pulse"></div>
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path d="M12 4l-8 8h5v8h6v-8h5z"/>
+  </svg>
+</a>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.06 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  const sections = document.querySelectorAll('.menu-section');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  const secObs  = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const id = e.target.id;
+        navLinks.forEach(a => {
+          a.style.color = ''; a.style.background = '';
+          if (a.getAttribute('href') === '#' + id) {
+            a.style.color = 'var(--gold)';
+            a.style.background = 'rgba(240,200,50,0.08)';
+          }
+        });
+      }
+    });
+  }, { rootMargin: '-30% 0px -60% 0px' });
+  sections.forEach(s => secObs.observe(s));
+</script>
+</body>
+</html>
